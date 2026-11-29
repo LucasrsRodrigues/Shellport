@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+*.xcodeproj/
+Phase0/fase0*.json
+build/
+dist/
+*.dmg
+.DS_Store
+xcuserdata/
