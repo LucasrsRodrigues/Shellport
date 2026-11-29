@@ -14,10 +14,14 @@ struct MenuBarLabel: View {
 
     var body: some View {
         let n = services.openSessionWindows.count
-        HStack(spacing: 2) {
+        // O rótulo do MenuBarExtra só pode ser Image/Text/Label: um HStack aqui deixava o
+        // SwiftUI atualizando a cena sem parar (100% de CPU com o app parado).
+        Label {
+            Text(n > 0 ? "\(n)" : "")
+        } icon: {
             Image(systemName: "apple.terminal")
-            if n > 0 { Text("\(n)") }
         }
+        .labelStyle(.titleAndIcon)
         .onAppear {
             services.registerWindowOpener { req in
                 switch req {

@@ -58,7 +58,7 @@ xattr -dr com.apple.quarantine /Applications/Shellport.app
 Confira o arquivo baixado com o `.sha256` publicado junto:
 
 ```bash
-shasum -a 256 -c Shellport-0.1.0.dmg.sha256
+shasum -a 256 -c Shellport-0.1.1.dmg.sha256
 ```
 
 ## Segurança

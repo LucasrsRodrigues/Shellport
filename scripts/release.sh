@@ -11,8 +11,9 @@ fi
 
 VERSION=$(sed -n 's/.*CFBundleShortVersionString: "\(.*\)"/\1/p' project.yml)
 [ -n "$VERSION" ] || { echo "versão não encontrada em project.yml" >&2; exit 1; }
-BUILD_DIR=build/release
-STAGE=build/dmg
+# build.noindex: o Spotlight ignora pastas com esse sufixo (senão as cópias do app aparecem na busca).
+BUILD_DIR=build.noindex/release
+STAGE=build.noindex/dmg
 DMG="dist/Shellport-$VERSION.dmg"
 
 echo "› Shellport $VERSION"
@@ -31,7 +32,7 @@ ln -s /Applications "$STAGE/Applications"
 tiffutil -cathidpicheck scripts/dmg/background.png scripts/dmg/background@2x.png -out "$STAGE/.background/background.tiff" 2>/dev/null
 
 # 1. Imagem gravável. O volume se chama sempre "Shellport": o layout aponta para o fundo pelo caminho do volume.
-RW=build/Shellport-rw.dmg
+RW=build.noindex/Shellport-rw.dmg
 rm -f "$RW" "$DMG"
 [ -d /Volumes/Shellport ] && { echo "Ejete o volume /Volumes/Shellport antes de gerar o .dmg" >&2; exit 1; }
 hdiutil create -volname Shellport -srcfolder "$STAGE" -fs HFS+ -format UDRW -ov "$RW" >/dev/null
@@ -70,6 +71,7 @@ trap - EXIT
 # 3. Versão final comprimida e só de leitura.
 hdiutil convert "$RW" -format UDZO -imagekey zlib-level=9 -o "$DMG" >/dev/null
 rm -f "$RW"
+rm -rf "$STAGE"
 (cd dist && shasum -a 256 "$(basename "$DMG")" > "$(basename "$DMG").sha256")
 echo "› $DMG ($(du -h "$DMG" | cut -f1))"
 cat "$DMG.sha256"

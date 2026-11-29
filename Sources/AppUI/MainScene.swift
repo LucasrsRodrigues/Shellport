@@ -59,7 +59,9 @@ public struct MainScene: Scene {
         .defaultSize(width: 980, height: 620)
 
         // Barra de menus (Figma 19a): conectar sem abrir a janela principal.
-        MenuBarExtra(isInserted: $showMenuBar) {
+        // A ligação só grava quando o valor muda: ligado direto ao @AppStorage, o MenuBarExtra
+        // regravava o valor a cada atualização e a cena ficava se atualizando sem parar (100% de CPU).
+        MenuBarExtra(isInserted: Binding(get: { showMenuBar }, set: { if $0 != showMenuBar { showMenuBar = $0 } })) {
             MenuBarContent()
                 .environment(services)
                 .modelContainer(container)
