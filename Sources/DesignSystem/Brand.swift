@@ -83,3 +83,28 @@ public struct ShellportBanner: View {
         .frame(width: 1280, height: 640)
     }
 }
+
+/// Fundo da janela do .dmg (660×400, Figma "Fundo do .dmg"). Os ícones ficam em (165,190) e (495,190),
+/// com 128 pt; o Finder desenha os ícones e os nomes por cima.
+public struct ShellportDMGBackground: View {
+    public init() {}
+    public var body: some View {
+        ZStack(alignment: .topLeading) {
+            LinearGradient(colors: [.white, Color(hex: 0xE8EEF9)], startPoint: .top, endPoint: .bottom)
+            Text("Arraste o Shellport para Aplicativos")
+                .font(.system(size: 20, weight: .semibold)).foregroundStyle(Color(hex: 0x0F172A))
+                .frame(width: 660).offset(y: 44)
+            Path { p in
+                p.move(to: CGPoint(x: 269, y: 190)); p.addLine(to: CGPoint(x: 389, y: 190))
+                p.move(to: CGPoint(x: 369, y: 172)); p.addLine(to: CGPoint(x: 391, y: 190)); p.addLine(to: CGPoint(x: 369, y: 208))
+            }
+            .stroke(Color(hex: 0x2563EB), style: StrokeStyle(lineWidth: 8, lineCap: .round, lineJoin: .round))
+            Text("Na primeira abertura: Ajustes do Sistema → Privacidade e Segurança → Abrir Mesmo Assim")
+                .font(.system(size: 12)).foregroundStyle(Color(hex: 0x64748B))
+                .frame(width: 660).offset(y: 336)
+            LinearGradient(colors: [Color(hex: 0x2563EB), Color(hex: 0x5EEAD4)], startPoint: .leading, endPoint: .trailing)
+                .frame(width: 660, height: 6).offset(y: 394)
+        }
+        .frame(width: 660, height: 400, alignment: .topLeading)
+    }
+}

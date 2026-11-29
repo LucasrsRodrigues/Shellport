@@ -3,7 +3,7 @@ import DesignSystem
 import SwiftUI
 
 // Ferramenta de desenvolvimento: gera o ícone do app (todos os tamanhos do macOS) e o banner
-// do README a partir das views da marca (iguais ao Figma "🏷 Marca — Shellport").
+// do README e o fundo do .dmg a partir das views da marca (iguais ao Figma "🏷 Marca — Shellport").
 //   swift run Brand <pasta-do-appiconset> <pasta-de-imagens>
 
 @MainActor
@@ -41,4 +41,11 @@ MainActor.assumeIsolated {
     try? png(ShellportIcon(size: 1024), scale: 1)?.write(to: imagesDir.appendingPathComponent("icon.png"))
     try? png(ShellportBanner(), scale: 1)?.write(to: imagesDir.appendingPathComponent("banner.png"))
     print("✓ icon.png, banner.png em \(imagesDir.path)")
+
+    // Fundo do .dmg em 1x e 2x (o release.sh junta os dois num TIFF para telas Retina).
+    let dmgDir = URL(fileURLWithPath: "scripts/dmg")
+    try? fm.createDirectory(at: dmgDir, withIntermediateDirectories: true)
+    try? png(ShellportDMGBackground(), scale: 1)?.write(to: dmgDir.appendingPathComponent("background.png"))
+    try? png(ShellportDMGBackground(), scale: 2)?.write(to: dmgDir.appendingPathComponent("background@2x.png"))
+    print("✓ fundo do .dmg em \(dmgDir.path)")
 }
